@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chá de Fraldas do Levi</title>
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#eef6ea;color:#2f5d43;font-family:system-ui,sans-serif;text-align:center}
+main{background:#fbfdf9;border:2px solid #7fae8a;border-radius:24px;padding:32px 24px;margin:16px;max-width:360px}
+h1{font-family:Georgia,serif;margin:0 0 12px}
+input,button{box-sizing:border-box;width:100%;padding:14px;margin-top:12px;border-radius:12px;font-size:16px}
+input{border:1px solid #7fae8a}
+button{border:0;background:#2f5d43;color:#fff;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+  <h1>Chá de Fraldas do Levi 🌿</h1>
+  <p>31/01, domingo, às 9h<br>Rua das Orquídeas, 199<br>Vera Cruz de Minas (Areias), Pedro Leopoldo</p>
+  <p><b>Fralda M ou G</b> e, se quiser, um mimo.</p>
+  <form id="f">
+    <input name="nome" placeholder="Seu nome completo" maxlength="80" required>
+    <button>Confirmar presença</button>
+  </form>
+  <p id="msg" role="status"></p>
+</main>
+<script>
+const URL_SCRIPT = 'COLE_AQUI_A_URL_DO_APPS_SCRIPT';
+const f = document.getElementById('f'), msg = document.getElementById('msg'), b = f.querySelector('button');
+f.addEventListener('submit', async e => {
+  e.preventDefault();
+  b.disabled = true; msg.textContent = 'Enviando...';
+  try {
+    const r = await fetch(URL_SCRIPT, {method:'POST', body:new URLSearchParams(new FormData(f))});
+    if ((await r.text()) !== 'ok') throw 0;
+    f.hidden = true; msg.textContent = 'Presença confirmada! Esperamos você 💚';
+  } catch {
+    b.disabled = false; msg.textContent = 'Não foi possível confirmar. Tente novamente.';
+  }
+});
+</script>
+</body>
+</html>
